@@ -598,3 +598,20 @@ def test_github_escape_pipe_character():
     result = tabulate([["foo|bar"]], headers=("spam|eggs",), tablefmt="github")
     expected = "| spam\\|eggs   |\n|:------------|\n| foo\\|bar     |"
     assert_equal(expected, result)
+
+
+def test_rowalign_accepts_tuple():
+    "Regression: rowalign accepts a tuple like other sequence-valued arguments (issue #1)"
+    table = [["a\nb", 2], [3, 4]]
+    result = tabulate(table, rowalign=("top", "bottom"))
+    expected = tabulate(table, rowalign=["top", "bottom"])
+    assert_equal(expected, result)
+
+
+def test_maxheadercolwidths_accepts_tuple():
+    "Regression: maxheadercolwidths accepts a tuple like other sequence-valued arguments (issue #1)"
+    table = [["one\ntwo", "x"]]
+    headers = ["header\nline", "h2"]
+    result = tabulate(table, headers=headers, maxheadercolwidths=(None, 2))
+    expected = tabulate(table, headers=headers, maxheadercolwidths=[None, 2])
+    assert_equal(expected, result)
